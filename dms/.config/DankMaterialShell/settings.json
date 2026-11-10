@@ -174,5 +174,34 @@
       "trigger": "qrg"
     }
   },
-  "configVersion": 18
+  "configVersion": 18,
+  "notificationRules": [
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": "vesktop|discord|signal|telegram|slack|element|whatsapp|evolution|thunderbird|geary|zen",
+      "matchType": "regex",
+      "action": "default",
+      "urgency": "default",
+      "bypassDnd": false
+    },
+    {
+      "enabled": true,
+      "field": "desktopEntry",
+      "pattern": "vesktop|discord|signal|telegram|slack|element|whatsapp|evolution|thunderbird|geary|zen",
+      "matchType": "regex",
+      "action": "default",
+      "urgency": "default",
+      "bypassDnd": false
+    },
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": ".*",
+      "matchType": "regex",
+      "action": "popup_only",
+      "urgency": "default",
+      "bypassDnd": false
+    }
+  ]
 }
