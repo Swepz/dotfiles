@@ -112,6 +112,7 @@ end
 exec("SUPER + RETURN", "ghostty +new-window")
 exec("SUPER + W", "zen-browser")
 exec("SUPER + E", "nautilus")
+exec("SUPER + SHIFT + E", "ghostty +new-window -e yazi")
 exec("SUPER + C", "dms ipc call dash toggle calendar")
 exec("SUPER + SHIFT + C", "dcal toggle")
 exec("SUPER + CTRL + C", "dms ipc call dankCalendarAgenda toggle")

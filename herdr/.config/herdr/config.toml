@@ -6,6 +6,10 @@ auto_switch = false
 
 [ui]
 agent_panel_sort = "priority"
+status_indicators = "symbols"
 
 [ui.toast]
 delivery = "system"
+
+[ui.sound]
+enabled = true

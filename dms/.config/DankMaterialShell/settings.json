@@ -81,6 +81,7 @@
         "memUsage",
         "dankActions:variant_recording",
         "dankActions:variant_walkmode",
+        "dankActions:variant_idleinhibit",
         "notificationButton",
         "battery",
         {

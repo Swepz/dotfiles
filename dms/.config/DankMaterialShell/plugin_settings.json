@@ -34,6 +34,21 @@
         "showText": true,
         "visibilityCommand": "[ -s /tmp/gpu-screen-recorder.pid ] && kill -0 \"$(cat /tmp/gpu-screen-recorder.pid)\" 2>/dev/null",
         "visibilityInterval": 2
+      },
+      {
+        "id": "variant_idleinhibit",
+        "name": "Stay Awake",
+        "icon": "coffee",
+        "displayText": "",
+        "displayCommand": "dms ipc call inhibit status | grep -q 'is enabled' && echo 'Stay awake' || echo 'Auto lock'",
+        "clickCommand": "dms ipc call inhibit toggle",
+        "middleClickCommand": "",
+        "rightClickCommand": "",
+        "updateInterval": 5,
+        "showIcon": true,
+        "showText": true,
+        "visibilityCommand": "",
+        "visibilityInterval": 0
       }
     ]
   },
