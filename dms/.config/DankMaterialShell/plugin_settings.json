@@ -49,5 +49,13 @@
   },
   "quickCapture": {
     "enabled": true
+  },
+  "dcalTasks": {
+    "enabled": true
+  },
+  "dankCalendarAgenda": {
+    "enabled": true,
+    "pillDisplayMode": "countdownOnly",
+    "dynamicWidth": true
   }
 }

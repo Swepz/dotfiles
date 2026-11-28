@@ -1085,6 +1085,7 @@ require("lazy").setup({
 				"latex",
 				"lua",
 				"luadoc",
+				"luau",
 				"make",
 				"markdown",
 				"markdown_inline",
@@ -1249,6 +1250,86 @@ require("lazy").setup({
 		"mrcjkb/rustaceanvim",
 		version = "^6",
 		lazy = false,
+		init = function()
+			local windows_target = "x86_64-pc-windows-msvc"
+			local function xwin(subcommand)
+				return {
+					"cargo", "xwin", subcommand, "--workspace", "--all-targets", "--message-format=json",
+					"--target", windows_target, "--target-dir", "target/rust-analyzer",
+					"--exclude", "reversing", "--exclude", "xtask", "--exclude", "tooling",
+					"--exclude", "delivery", "--exclude", "server",
+				}
+			end
+			vim.g.rustaceanvim = function()
+				local windows_cache = vim.fn.expand("~/.cache/windows-build")
+				local settings = vim.g.rust_windows_target
+						and {
+							cargo = {
+								target = windows_target,
+								features = {
+									"desktop/developer", "desktop/decode", "desktop/inspection", "desktop/timing",
+									"runtime/developer", "runtime/timing",
+								},
+								buildScripts = { overrideCommand = xwin("check") },
+								extraEnv = {
+									XWIN_CACHE_DIR = windows_cache .. "/xwin",
+									XWIN_SDK_VERSION = "10.0.26100",
+									XWIN_CRT_VERSION = "14.44.17.14",
+									PATH = windows_cache .. "/tools:" .. vim.env.PATH,
+								},
+							},
+							check = { overrideCommand = xwin("clippy") },
+						}
+					or { cargo = { targetDir = true }, check = { command = "clippy" } }
+				return {
+					server = {
+						cmd = function()
+							local pinned = vim.trim(vim.fn.system({ "rustup", "which", "rust-analyzer" }))
+							if vim.v.shell_error == 0 then
+								return { pinned }
+							end
+							return { "rust-analyzer" }
+						end,
+						default_settings = { ["rust-analyzer"] = settings },
+					},
+				}
+			end
+			vim.api.nvim_create_user_command("RustWindowsTarget", function()
+				vim.g.rust_windows_target = not vim.g.rust_windows_target
+				vim.notify("rust-analyzer target: " .. (vim.g.rust_windows_target and windows_target or "host"))
+				vim.cmd("RustAnalyzer restart")
+			end, { desc = "Toggle rust-analyzer between the host and the Windows MSVC target" })
+		end,
+	},
+
+	-- ============================================================
+	-- Luau: luau-lsp (OSVoid scripts)
+	-- ============================================================
+	{
+		"lopi-py/luau-lsp.nvim",
+		ft = "luau",
+		config = function()
+			local root = vim.fs.root(0, { ".luaurc", ".git" }) or vim.fn.getcwd()
+			local definitions = root .. "/.osvoid/types/game.d.luau"
+			if not vim.uv.fs_stat(definitions) then
+				local checkout = vim.fs.root(0, { "rust-toolchain.toml" })
+				definitions = (checkout or vim.fn.expand("~/Workspace/private/osvoid")) .. "/target/debug/game.d.luau"
+			end
+			vim.lsp.config("luau-lsp", {
+				settings = {
+					["luau-lsp"] = {
+						types = { disabledGlobals = { "loadstring" } },
+						inlayHints = { parameterNames = "literals" },
+					},
+				},
+			})
+			require("luau-lsp").setup({
+				platform = { type = "standard" },
+				sourcemap = { enabled = false },
+				types = { definition_files = { ["@game"] = definitions } },
+				fflags = { enable_by_default = true, enable_new_solver = false, sync = false },
+			})
+		end,
 	},
 
 	-- ============================================================

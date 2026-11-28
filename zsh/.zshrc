@@ -74,6 +74,8 @@ if project.get("hasTrustDialogAccepted") is not True:
     command claude --dangerously-skip-permissions "$@"
 }
 
+alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+
 y() {
     local tmp cwd
     tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
@@ -88,3 +90,6 @@ eval "$(zoxide init zsh --cmd cd)"
 eval "$(starship init zsh)"
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# opencode
+export PATH=/home/swepz/.opencode/bin:$PATH

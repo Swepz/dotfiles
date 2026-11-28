@@ -4,3 +4,6 @@ confirm-close-surface = false
 custom-shader = shaders/cursor_warp.glsl
 app-notifications = no-config-reload
 config-file = ?opacity
+keybind = ctrl+enter=unbind
+palette = 5=#ff6ac1
+palette = 8=#6f6a7a

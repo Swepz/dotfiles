@@ -3,17 +3,25 @@
   "plugins": {
     "calculator": {
       "repo": "https://github.com/rochacbruno/DankCalculator",
-      "commit": "c9fbbe921e9afeb92f4e92390e9fc05f006f0373"
+      "commit": "a27b80ad8c3dd42da11af83461674fb362817515"
     },
     "dankActions": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankActions",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
+      "commit": "96201bd52b148b311c74eafca3988cc4d0cd0d8f"
+    },
+    "dankCalendarAgenda": {
+      "repo": "https://github.com/arqueon/dms-dankcalendar",
+      "commit": "9152baa39ae3bb76988cbc3425fab4c67e521b7c"
     },
     "dankKDEConnect": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankKDEConnect",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
+      "commit": "96201bd52b148b311c74eafca3988cc4d0cd0d8f"
+    },
+    "dcalTasks": {
+      "repo": "https://github.com/AntonyKor/dcal-tasks-launcher",
+      "commit": "23d89b4718ec2d6b005332527cd02434e0300dfb"
     },
     "dockerManager": {
       "repo": "https://github.com/LuckShiba/DmsDockerManager",
@@ -22,7 +30,7 @@
     "quickCapture": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "quickCapture",
-      "commit": "574fcbaa1b451346256865ba8b807100e285bd0c"
+      "commit": "ccb969fe96e36e3c61ca6b0814fbc1573b0e4de0"
     },
     "wallpaperCarousel": {
       "repo": "https://github.com/motor-dev/wallpaperCarousel",
